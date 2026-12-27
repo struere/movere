@@ -1,0 +1,11 @@
+{
+  "name": "MovereTypecheck",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Movere": { "$path": "../../src" },
+      "Valid": { "$path": "valid.luau" },
+      "Invalid": { "$path": "invalid.luau" }
+    }
+  }
+}
