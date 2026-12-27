@@ -680,5 +680,38 @@ do
 	liveGroup:Destroy()
 end
 
+-- Simulate several minutes of variable frame times with repeated teardown.
+do
+	local M = loadWith()
+	local completed, updates = 0, 0
+	for cycle = 1, 100 do
+		local group = M.group({ autoStep = false })
+		local tween = group:Tween({
+			from = 0, to = 1, duration = 1,
+			onUpdate = function(v)
+				assert(v >= 0 and v <= 1)
+				updates += 1
+			end,
+			onComplete = function() completed += 1 end,
+		})
+		local spring = group:Spring({
+			from = 0, to = 1, frequency = 4,
+			onUpdate = function(v) assert(math.abs(v) < 2) end,
+		})
+		for frame = 1, 180 do
+			if frame == 10 then tween:Pause() end
+			if frame == 20 then tween:Resume() end
+			group:Step(if frame % 3 == 0 then 1 / 30 else 1 / 120)
+		end
+		assert(completed == cycle and tween:Get() == 1 and not tween:IsActive())
+		assert(not spring:IsActive() and spring:Get() == 1)
+		local pending = group:Tween({ from = 1, to = 2, duration = 5, onUpdate = function() updates += 1 end })
+		local before = updates
+		group:Destroy()
+		M.step(10)
+		assert(not pending:IsActive() and updates == before and M.activeCount() == 0)
+	end
+end
+
 finished()
 print("group and lifecycle spec passed")
