@@ -2,6 +2,10 @@
 
 All notable changes to Movere are documented here.
 
+## 0.1.1 - 26 December 2026
+
+- Fixed animations stopping everywhere, for good, when the script that started the first one was destroyed. The shared frame connection now belongs to the module.
+
 ## 0.1.0 - 26 December 2026
 
 Initial release of Movere, part of [Struere](https://github.com/struere).

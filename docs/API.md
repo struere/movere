@@ -13,7 +13,7 @@
 
 | Member | Meaning |
 | --- | --- |
-| `Movere.VERSION` | Version string (e.g. `"0.1.0"`). |
+| `Movere.VERSION` | Version string (e.g. `"0.1.1"`). |
 | `Movere.tween(options)` | Starts a tween and returns its `Track`. |
 | `Movere.spring(options)` | Starts a spring and returns its `SpringTrack`. |
 | `Movere.group(options?)` | Creates a `Group` of tracks. |
@@ -143,6 +143,8 @@ Changing the global policy does not reach into `autoStep = false` groups; call
 - Movere connects to `RunService.PreRender` on the client and
   `RunService.Heartbeat` on the server when the first track starts, and
   disconnects when the last one stops. Outside Roblox, call `Movere.step(dt)`.
+- That connection belongs to the module. It keeps running when the script that
+  started the first track is destroyed.
 - A step of zero, a negative number or NaN is ignored.
 - Callbacks may cancel, destroy, retarget or create tracks. A new track first
   moves on the next step.

@@ -345,6 +345,58 @@ do
 	assert(sv == 5 and shd == 1 and sha2 == 0, "Heartbeat stepped and disconnected at rest")
 end
 
+-- 3b. The frame connection outlives the script that started the first track.
+do
+	local signal, stats = makeMockSignal()
+	local connect = signal.Connect
+	local connectedOn: thread? = nil
+	local connection: any = nil
+	function signal:Connect(fn)
+		connectedOn = coroutine.running()
+		connection = connect(self, fn)
+		return connection
+	end
+	local Movere = loadWith({
+		game = {
+			GetService = function()
+				return { PreRender = signal }
+			end,
+		},
+	})
+	local function startFrom(caller: () -> ()): thread
+		local thread = coroutine.create(caller)
+		assert(coroutine.resume(thread))
+		return thread
+	end
+	local seen = 0
+	local function start()
+		Movere.tween({
+			from = 0,
+			to = 1,
+			duration = 1,
+			onUpdate = function(v)
+				seen = v
+			end,
+		})
+	end
+	local first = startFrom(start)
+	local owner = connectedOn
+	assert(owner ~= nil and owner ~= first and owner ~= coroutine.running(), "connected on the module's own thread")
+	signal:Fire(1)
+	local second = startFrom(start)
+	assert(connectedOn == owner and connectedOn ~= second, "every script shares that thread")
+
+	-- If the engine drops the connection anyway, the next track brings the rest back.
+	connection:Disconnect()
+	signal:Fire(0.5)
+	assert(seen == 1, "nothing steps without a connection")
+	Movere.tween({ from = 0, to = 1, duration = 1, onUpdate = function() end })
+	local _, _, active = stats()
+	assert(active == 1, "reconnected while an older track was still active")
+	signal:Fire(0.5)
+	assert(seen == 0.5 and Movere.activeCount() == 2, `older track moves again, got {seen}`)
+end
+
 -- 4. Mid-step mutation safety: cancelling earlier/later/self tracks & spawning new tracks.
 do
 	local Movere = loadWith()

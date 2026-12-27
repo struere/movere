@@ -41,7 +41,9 @@ slower than `precision · ω`. It is then set to the target exactly.
   started in so it does not move twice.
 - `_version` changes on every public mutation. `onComplete` runs only if the final
   `onUpdate` left the track alone.
-- The RunService connection exists only while a track is moving.
+- The RunService connection exists only while a track is moving. It is made on a
+  thread created when the module loads. Roblox drops a script's connections when
+  the script is destroyed, and this one serves every script.
 
 ## Errors
 
