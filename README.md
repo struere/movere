@@ -7,6 +7,8 @@ velocity-preserving springs for Roblox and Luau, with no `Tween` or
 Part of [Struere](https://github.com/struere), built to pair cleanly with
 [Purgare](https://github.com/struere/purgare).
 
+[Documentation & live demo](https://struere.github.io/movere/)
+
 ## Quick start
 
 ### Tweens
@@ -83,7 +85,7 @@ Movere.setPolicy(if GuiService.ReducedMotionEnabled then "Reduced" else "Full")
   oscillator, so a long frame cannot make one explode.
 - **Seven value types.** `number`, `Vector2`, `Vector3`, `UDim`, `UDim2`,
   `Color3` and `CFrame`. CFrame springs rotate along the shortest arc.
-- **Motion policy built in.** Honour reduced motion globally, per group or per
+- **Motion policy built in.** Honor reduced motion globally, per group or per
   track.
 - **Safe to change mid-step.** Callbacks may cancel, destroy, retarget or create
   tracks. An error in a callback or custom curve is warned with a traceback and
@@ -125,6 +127,17 @@ Run benchmarks, pinned to performance cores on Windows:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File benchmarks/pinned.ps1 lune run benchmarks/bench.luau --mode interpreted --rounds 11
+```
+
+### Documentation site
+
+Built with Astro Starlight from the Markdown docs in this repository:
+
+```sh
+cd tools/site
+npm ci
+npm run dev      # live preview
+npm run build    # sync docs, build, check links
 ```
 
 ## Licence
