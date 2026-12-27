@@ -7,7 +7,7 @@ velocity-preserving springs for Roblox and Luau, with no `Tween` or
 Part of [Struere](https://github.com/struere), built to pair cleanly with
 [Purgare](https://github.com/struere/purgare).
 
-[Documentation & live demo](https://struere.github.io/movere/)
+Release: [v0.1.0](https://github.com/struere/movere/releases/tag/v0.1.0) · [Documentation & live demo](https://struere.github.io/movere/)
 
 ## Quick start
 
@@ -95,7 +95,8 @@ Movere.setPolicy(if GuiService.ReducedMotionEnabled then "Reduced" else "Full")
 
 ## Install
 
-Build from source with the tools pinned in `rokit.toml`:
+Download `Movere.rbxm` from [the latest release](https://github.com/struere/movere/releases/latest),
+or build it yourself with the tools pinned in `rokit.toml`:
 
 ```sh
 rokit install
