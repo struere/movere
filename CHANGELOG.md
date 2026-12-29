@@ -2,6 +2,15 @@
 
 All notable changes to Movere are documented here.
 
+## Unreleased
+
+- Curve evaluation is about 20% faster, interpreted and native, with bit-identical results (Lune timings).
+- Fixed `SetTarget` keeping the new duration when it rejected the new curve.
+- Fixed springs producing NaN when `dampingRatio` was above about `1e154`.
+- Report validation errors at the calling code's line in optimized interpreted and native builds.
+- Exercise yielded steps, nested step snapshots, callback retargeting, and snapshot cleanup in release specs.
+- Use actual native execution in benchmarks and check the native bezier solver in both release builds.
+
 ## 0.1.1 - 26 December 2026
 
 - Fixed animations stopping everywhere, for good, when the script that started the first one was destroyed. The shared frame connection now belongs to the module.

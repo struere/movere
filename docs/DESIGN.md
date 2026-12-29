@@ -7,7 +7,7 @@ One dependency-free module, `src/init.luau`.
 A cubic-bezier curve gives x and y as polynomials of a parameter `u`, so easing
 means solving `x(u) = t` first. `Movere.bezier` stores 11 samples of `x(u)`. Each
 call picks the bracketing pair, starts from linear interpolation and refines with
-Newton-Raphson. Where the slope is almost flat, or a step leaves the curve, it
+Newton-Raphson. The pair is found with a fixed decision tree. Where the slope is almost flat, or a step leaves the curve, it
 bisects within the bracket instead. That always converges, because `x(u)` never
 decreases while `x1` and `x2` are within 0 to 1.
 
@@ -54,6 +54,29 @@ there would otherwise abort the shared step and stop every later track.
 `Destroy` drops callbacks, curve, values and group. The specs check with weak
 tables that nothing they captured stays alive.
 
+### Release verification
+
+Public entry points raise their validation errors directly so optimized Luau
+reports the caller's line. The specs check the line and message through module,
+group, and track entry points on raw and minified source, in both execution modes.
+
+The step snapshot is reused only by the outermost step. Tests exercise a nested
+group step while a global update is suspended, then verify that the remaining
+updates run in order and that completed snapshots release track references.
+
+Benchmarks inject Roblox constructors as locals. Lune disables code generation
+when the loader sets a custom environment. The release gate compares the
+interpreted and native bezier solver on both the raw and minified module.
+
+### Rejected experiments
+
+Measured against the previous solver and stepper under Lune `0.10.4`:
+
+- Reading the bracket samples into locals before searching: within 3%.
+- Binary-searching the samples in a loop: 16% to 26% slower as native code.
+- Holding spring track fields in locals while stepping: within 3% of the current
+  code natively, and no consistent difference interpreted.
+
 ## Types
 
 `Movere.tween` is typed as one overload per animatable type. With a single generic
@@ -70,12 +93,12 @@ their average:
 
 | Benchmark | Per operation |
 | --- | ---: |
-| `bezier_standard` | 764 ns |
-| `bezier_easeInOut` | 635 ns |
-| `tween_number` | 1,236 ns |
-| `tween_UDim2` | 2,992 ns |
-| `tween_Color3` | 2,009 ns |
-| `tween_CFrame_slerp` | 2,536 ns |
-| `spring_number_critical` | 396 ns |
-| `spring_UDim2_critical` | 1,539 ns |
-| `spring_number_underdamped` | 846 ns |
+| `bezier_standard` | 452 ns |
+| `bezier_easeInOut` | 397 ns |
+| `tween_number` | 827 ns |
+| `tween_UDim2` | 2,252 ns |
+| `tween_Color3` | 1,455 ns |
+| `tween_CFrame_slerp` | 1,886 ns |
+| `spring_number_critical` | 266 ns |
+| `spring_UDim2_critical` | 1,143 ns |
+| `spring_number_underdamped` | 509 ns |

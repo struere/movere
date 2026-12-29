@@ -13,10 +13,9 @@
 --   lune run benchmarks/bench.luau
 --   powershell -NoProfile -ExecutionPolicy Bypass -File benchmarks/pinned.ps1 lune run benchmarks/bench.luau --rounds 11
 
-local fs = require("@lune/fs")
-local luau = require("@lune/luau")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
+local loadModule = require("../tools/lib/benchmark_module")
 
 local mode = "interpreted"
 local rounds = 7
@@ -46,20 +45,7 @@ end
 local isNative = mode == "native"
 assert(mode == "interpreted" or mode == "native", `--mode must be interpreted or native, got {mode}`)
 
-local function loadMovere(native: boolean): any
-	local source = fs.readFile("src/init.luau")
-	local body = string.gsub(source, "^%s*(%-%-![^\n]*\n)+", "")
-	local header = if native then "--!native\n--!optimize 2\n" else "--!optimize 2\n"
-	local env: { [string]: any } = {}
-	for key, value in roblox :: any do
-		env[key] = value
-	end
-	env.warn = function() end
-	local chunk = luau.load(header .. body, { debugName = "src/init.luau", codegenEnabled = native, environment = env })
-	return (chunk :: any)()
-end
-
-local Movere = loadMovere(isNative)
+local Movere = loadModule("src/init.luau", isNative)
 local UDim2 = roblox.UDim2
 local Color3 = roblox.Color3
 local CFrame = roblox.CFrame

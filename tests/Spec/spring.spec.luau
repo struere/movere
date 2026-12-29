@@ -311,5 +311,21 @@ do
 	sp:Destroy()
 end
 
+-- A finite damping ratio whose square overflows still gives finite values.
+for _, dampingRatio in { 1e8, 1e100, 1e154, 1e200, 1.7e308 } do
+	for _, frequency in { 0.01, 4, 1e6 } do
+		local Movere = load()
+		local spring = Movere.spring({ from = 0, to = 1, dampingRatio = dampingRatio, frequency = frequency, onUpdate = function() end })
+		for _, dt in { 1 / 60, 1, 1e6 } do
+			Movere.step(dt)
+			local value = spring:Get()
+			assert(value >= 0 and value <= 1, `dampingRatio {dampingRatio}, frequency {frequency}: got {value}`)
+		end
+		spring:Snap(5)
+		assert(spring:Get() == 5)
+		spring:Destroy()
+	end
+end
+
 finished()
 print("spring spec passed")
