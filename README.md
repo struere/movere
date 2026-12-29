@@ -7,7 +7,7 @@ velocity-preserving springs for Roblox and Luau, with no `Tween` or
 Part of [Struere](https://github.com/struere), built to pair cleanly with
 [Purgare](https://github.com/struere/purgare).
 
-Release: [v0.1.1](https://github.com/struere/movere/releases/tag/v0.1.1) · [Documentation & live demo](https://struere.github.io/movere/)
+Release: [v0.1.2](https://github.com/struere/movere/releases/tag/v0.1.2) · [Documentation & live demo](https://struere.github.io/movere/)
 
 ## Quick start
 

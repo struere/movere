@@ -13,7 +13,7 @@
 
 | Member | Meaning |
 | --- | --- |
-| `Movere.VERSION` | Version string (e.g. `"0.1.1"`). |
+| `Movere.VERSION` | Version string (e.g. `"0.1.2"`). |
 | `Movere.tween(options)` | Starts a tween and returns its `Track`. |
 | `Movere.spring(options)` | Starts a spring and returns its `SpringTrack`. |
 | `Movere.group(options?)` | Creates a `Group` of tracks. |

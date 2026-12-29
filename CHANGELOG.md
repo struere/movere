@@ -2,7 +2,7 @@
 
 All notable changes to Movere are documented here.
 
-## Unreleased
+## 0.1.2 - 29 December 2026
 
 - Curve evaluation is about 20% faster, interpreted and native, with bit-identical results (Lune timings).
 - Fixed `SetTarget` keeping the new duration when it rejected the new curve.
