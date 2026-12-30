@@ -2,7 +2,7 @@
 
 All notable changes to Movere are documented here.
 
-## Unreleased
+## 0.1.3 - 29 December 2026
 
 - Fixed undamped springs (`dampingRatio = 0`) settling when `precision` was close to the size of their swing. They never settle now, as documented.
 - Fixed heavily damped springs losing their pull to rounding. With a `dampingRatio` of `1e9` they did not move at all.

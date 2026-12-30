@@ -19,7 +19,7 @@
 --     references after :Destroy().
 
 local Movere = {}
-Movere.VERSION = "0.1.2"
+Movere.VERSION = "0.1.3"
 
 local TWO_PI = 2 * math.pi
 local BEZIER_SAMPLES = 11
