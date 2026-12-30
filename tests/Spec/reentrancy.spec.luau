@@ -93,6 +93,28 @@ do
 	track:Destroy()
 end
 
+-- A track restarted during a step waits for the next one, also after a nested step.
+do
+	local group, other = Movere.group({ autoStep = false }), Movere.group({ autoStep = false })
+	other:Tween({ from = 0, to = 1, duration = 1, onUpdate = noop })
+	local sibling: any
+	group:Tween({
+		from = 0,
+		to = 1,
+		duration = 1,
+		onUpdate = function()
+			other:Step(0.25)
+			sibling:Cancel()
+			sibling:SetTarget(8)
+		end,
+	})
+	sibling = group:Tween({ from = 0, to = 4, duration = 1, onUpdate = noop })
+	group:Step(0.25)
+	assert(sibling:Get() == 0, "a restarted track moved in the same step")
+	group:Destroy()
+	other:Destroy()
+end
+
 assert(Movere.activeCount() == 0)
 finished()
 print("reentrancy spec passed")

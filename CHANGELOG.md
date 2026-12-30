@@ -2,6 +2,14 @@
 
 All notable changes to Movere are documented here.
 
+## Unreleased
+
+- Fixed undamped springs (`dampingRatio = 0`) settling when `precision` was close to the size of their swing. They never settle now, as documented.
+- Fixed heavily damped springs losing their pull to rounding. With a `dampingRatio` of `1e9` they did not move at all.
+- Fixed springs giving infinite values for frequencies above about `1e153`.
+- Fixed `Resume` ignoring a motion policy changed while a tween was paused. The rest now plays at the new policy's duration, from the same progress.
+- Fixed a track that a callback restarted moving in the same step when another group had been stepped in that callback.
+
 ## 0.1.2 - 29 December 2026
 
 - Curve evaluation is about 20% faster, interpreted and native, with bit-identical results (Lune timings).

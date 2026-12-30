@@ -341,5 +341,26 @@ do
 	tr:Destroy()
 end
 
+-- Resuming under another policy rescales what is left and keeps the progress.
+do
+	local Movere = load()
+	local group = Movere.group({ autoStep = false, reducedScale = 0.5 })
+	local function noop() end
+	local played = group:Tween({ from = 0, to = 10, duration = 2, onUpdate = noop })
+	local waiting = group:Tween({ from = 0, to = 10, duration = 2, delay = 1.5, onUpdate = noop })
+	group:Step(0.5)
+	played:Pause()
+	waiting:Pause()
+	group:SetPolicy("Reduced")
+	played:Resume()
+	waiting:Resume()
+	assert(played:Get() == 2.5, "resuming moves nothing")
+	group:Step(0.5)
+	assert(approx(played:Get(), 7.5) and waiting:Get() == 0, "the rest plays at the reduced duration")
+	group:Step(0.5)
+	assert(played:Get() == 10 and not played:IsActive() and approx(waiting:Get(), 5))
+	group:Destroy()
+end
+
 finished()
 print("tween spec passed")

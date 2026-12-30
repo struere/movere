@@ -327,5 +327,49 @@ for _, dampingRatio in { 1e8, 1e100, 1e154, 1e200, 1.7e308 } do
 	end
 end
 
+-- An undamped spring never settles, even with a precision as large as its swing.
+do
+	local Movere = load()
+	local completes = 0
+	local spring = Movere.spring({
+		from = 0,
+		to = 1,
+		frequency = 1,
+		dampingRatio = 0,
+		precision = 0.9,
+		onUpdate = function() end,
+		onComplete = function()
+			completes += 1
+		end,
+	})
+	for _ = 1, 100 do
+		Movere.step(0.05)
+	end
+	assert(spring:IsActive() and completes == 0, "undamped spring settled")
+	spring:Destroy()
+end
+
+-- Heavy damping still decays at the exact rate, omega / (2 * dampingRatio).
+do
+	local Movere = load()
+	local spring = Movere.spring({ from = 1, to = 0, frequency = 1, dampingRatio = 1e9, onUpdate = function() end })
+	Movere.step(1e9)
+	assert(approx(spring:Get(), math.exp(-math.pi)), `heavily damped spring at {spring:Get()}`)
+	spring:Destroy()
+end
+
+-- A finite frequency whose square overflows still gives finite values.
+do
+	local Movere = load()
+	local spring = Movere.spring({ from = 0, to = 1, frequency = 1e155, onUpdate = function() end })
+	for _ = 1, 3 do
+		Movere.step(1e-155)
+		assert(spring:Get() >= 0 and spring:Get() <= 1, `fast spring at {spring:Get()}`)
+	end
+	Movere.step(1 / 60)
+	assert(spring:Get() == 1 and not spring:IsActive())
+	spring:Destroy()
+end
+
 finished()
 print("spring spec passed")
