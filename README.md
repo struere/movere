@@ -104,10 +104,11 @@ lune run tools/verify.luau   # checks everything, then writes both models to bui
 ```
 
 This produces:
-- `build/Movere.rbxm`: minified, with `--!native` and Luau types kept.
+- `build/Movere.rbxm`: minified, with `--!native` and the Luau types kept.
 - `build/Movere-source.rbxm`: readable source.
 
-Place the model in `ReplicatedStorage` under the name `Movere`.
+Put it in `ReplicatedStorage` (or anywhere both sides can require it) under the
+name `Movere`.
 
 ## Documentation
 
@@ -117,14 +118,16 @@ Place the model in `ReplicatedStorage` under the name `Movere`.
 
 ## Development
 
-The toolchain is pinned in `rokit.toml` (`rokit install`). Run the same release
-verification gate CI runs:
+The tools are pinned in `rokit.toml` (`rokit install`). Run the same release
+gate CI runs:
 
 ```sh
 lune run tools/verify.luau
 ```
 
-Run benchmarks, pinned to performance cores on Windows:
+### Benchmarks
+
+Pinned to performance cores on Windows:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File benchmarks/pinned.ps1 lune run benchmarks/bench.luau --mode interpreted --rounds 11
